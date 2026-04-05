@@ -77,8 +77,9 @@ git push -u origin main
 ## Deploy to itch.io
 
 ```bash
-# 1. Zip the entire folder
-zip -r the-weaver.zip the-weaver/
+# 1. Zip project contents with index.html at archive root
+#    (avoid nesting everything under a top-level folder)
+zip -r the-weaver.zip index.html README.md villain-logic.md css js assets
 
 # 2. Go to itch.io → Create New Project
 # 3. Upload the .zip
