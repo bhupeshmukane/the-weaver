@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE WEAVER</title>
+
+  <!-- Google Fonts: Cinzel (display) + Crimson Text (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- CSS — load order matters: tokens → base → screens -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/title.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/ending.css">
+  <link rel="stylesheet" href="css/polish.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       TITLE SCREEN
+  ════════════════════════════════════════ -->
+  <div id="title-screen">
+
+    <!-- Background: radial thread art -->
+    <div class="title-bg">
+      <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+        <g stroke="#c9a84c" fill="none" stroke-width="0.5" opacity="1">
+          <line x1="400" y1="300" x2="0"   y2="0"/>
+          <line x1="400" y1="300" x2="200" y2="0"/>
+          <line x1="400" y1="300" x2="400" y2="0"/>
+          <line x1="400" y1="300" x2="600" y2="0"/>
+          <line x1="400" y1="300" x2="800" y2="0"/>
+          <line x1="400" y1="300" x2="800" y2="200"/>
+          <line x1="400" y1="300" x2="800" y2="300"/>
+          <line x1="400" y1="300" x2="800" y2="400"/>
+          <line x1="400" y1="300" x2="800" y2="600"/>
+          <line x1="400" y1="300" x2="600" y2="600"/>
+          <line x1="400" y1="300" x2="400" y2="600"/>
+          <line x1="400" y1="300" x2="200" y2="600"/>
+          <line x1="400" y1="300" x2="0"   y2="600"/>
+          <line x1="400" y1="300" x2="0"   y2="400"/>
+          <line x1="400" y1="300" x2="0"   y2="300"/>
+          <line x1="400" y1="300" x2="0"   y2="200"/>
+          <!-- Hub -->
+          <circle cx="400" cy="300" r="8"   stroke-width="1.2" opacity="0.9"/>
+          <circle cx="400" cy="300" r="36"  stroke-width="0.3" opacity="0.5"/>
+          <circle cx="400" cy="300" r="100" stroke-width="0.2" opacity="0.25"/>
+          <!-- Endpoint dots -->
+          <circle cx="0"   cy="0"   r="5" opacity="0.7"/>
+          <circle cx="200" cy="0"   r="3" opacity="0.5"/>
+          <circle cx="400" cy="0"   r="4" opacity="0.6"/>
+          <circle cx="600" cy="0"   r="3" opacity="0.5"/>
+          <circle cx="800" cy="0"   r="5" opacity="0.7"/>
+          <circle cx="800" cy="200" r="3" opacity="0.5"/>
+          <circle cx="800" cy="300" r="4" opacity="0.6"/>
+          <circle cx="800" cy="400" r="3" opacity="0.5"/>
+          <circle cx="800" cy="600" r="5" opacity="0.7"/>
+          <circle cx="600" cy="600" r="3" opacity="0.5"/>
+          <circle cx="400" cy="600" r="4" opacity="0.6"/>
+          <circle cx="200" cy="600" r="3" opacity="0.5"/>
+          <circle cx="0"   cy="600" r="5" opacity="0.7"/>
+          <circle cx="0"   cy="400" r="3" opacity="0.5"/>
+          <circle cx="0"   cy="300" r="4" opacity="0.6"/>
+          <circle cx="0"   cy="200" r="3" opacity="0.5"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Centered content -->
+    <div class="title-content">
+      <h1 class="title-masthead">THE WEAVER</h1>
+      <p class="title-tagline">You do not destroy the hero. You design his fate.</p>
+
+      <div class="title-ornament">
+        <span></span>
+        <div class="title-ornament-diamond"></div>
+        <span></span>
+      </div>
+
+      <button id="title-cta" class="title-cta">Begin the Work</button>
+    </div>
+
+    <!-- Bottom lore text -->
+    <p class="title-lore">
+      History remembers its heroes. But every hero was shaped by something unseen —
+      a force that arranged the storms, removed the comforts, and turned possibility into inevitability.
+      That force is you.
+    </p>
+
+  </div><!-- /title-screen -->
+
+
+  <!-- ═══════════════════════════════════════
+       SILENCE VEIL (fixed overlay, always present)
+  ════════════════════════════════════════ -->
+  <div id="silence-veil"></div>
+
+  <!-- Toast notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+
+  <!-- ═══════════════════════════════════════
+       GAME SCREEN
+  ════════════════════════════════════════ -->
+  <div id="game-screen">
+
+    <!-- Ambient background threads -->
+    <div id="game-bg" aria-hidden="true">
+      <svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice">
+        <g stroke="#c9a84c" fill="none" stroke-width="0.35">
+          <line x1="700" y1="450" x2="0"    y2="0"/>
+          <line x1="700" y1="450" x2="350"  y2="0"/>
+          <line x1="700" y1="450" x2="700"  y2="0"/>
+          <line x1="700" y1="450" x2="1050" y2="0"/>
+          <line x1="700" y1="450" x2="1400" y2="0"/>
+          <line x1="700" y1="450" x2="1400" y2="450"/>
+          <line x1="700" y1="450" x2="1400" y2="900"/>
+          <line x1="700" y1="450" x2="700"  y2="900"/>
+          <line x1="700" y1="450" x2="0"    y2="900"/>
+          <line x1="700" y1="450" x2="0"    y2="450"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- TOP BAR -->
+    <header id="topbar">
+      <div class="topbar-brand">
+        <div class="topbar-title">⬡ The Weaver</div>
+        <div class="topbar-phase" id="topbar-phase">Phase I — The Architect</div>
+      </div>
+
+      <div class="topbar-bars">
+        <div class="bar-row">
+          <span class="bar-label">Power</span>
+          <div class="bar-track">
+            <div class="bar-fill power" id="power-bar" style="width:0%"></div>
+          </div>
+          <span class="bar-val" id="power-val">0</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Hope</span>
+          <div class="bar-track">
+            <div class="bar-fill hope" id="hope-bar" style="width:100%"></div>
+          </div>
+          <span class="bar-val" id="hope-val">100</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- THREE-COLUMN MAIN CONTENT -->
+    <main id="game-content">
+
+      <!-- ─── LEFT: WORLD PANEL ─── -->
+      <section id="world-panel">
+
+        <p class="panel-label">The World</p>
+
+        <!-- Visual scene -->
+        <div id="world-scene" aria-label="World scene">
+          <div class="scene-sky"    id="scene-sky"    style="background: linear-gradient(180deg,#1a3a5c 0%,#2d5f4e 100%)"></div>
+          <div class="scene-ground" id="scene-ground" style="background: linear-gradient(180deg,#3a5c3a 0%,#2a4428 100%)"></div>
+          <div class="scene-horizon"></div>
+
+          <!-- City silhouette (CSS towers) -->
+          <div class="scene-silhouette" aria-hidden="true">
+            <div class="sil-tower" style="width:12px;height:38px"></div>
+            <div class="sil-tower" style="width:8px; height:26px"></div>
+            <div class="sil-tower" style="width:18px;height:52px"></div>
+            <div class="sil-tower" style="width:10px;height:32px"></div>
+            <div class="sil-tower" style="width:14px;height:44px"></div>
+            <div class="sil-tower" style="width:8px; height:20px"></div>
+            <div class="sil-tower" style="width:20px;height:60px"></div>
+            <div class="sil-tower" style="width:10px;height:28px"></div>
+          </div>
+
+          <div class="scene-hero-figure" id="scene-hero">⚔️</div>
+          <div class="scene-caption" id="scene-caption">Aldric the Undaunted</div>
+        </div>
+
+        <!-- NPC: Sera -->
+        <div class="npc-card" id="npc-sera">
+          <div class="npc-avatar">👩</div>
+          <div>
+            <div class="npc-name">Sera — The Healer</div>
+            <div class="npc-text" id="npc-sera-text">"Aldric is the bravest soul I have known. With him beside me, I believe we cannot fail."</div>
+            <div class="npc-status" id="npc-sera-status">Confident · At the hero's side</div>
+          </div>
+        </div>
+
+        <!-- NPC: Elder Voss -->
+        <div class="npc-card" id="npc-elder">
+          <div class="npc-avatar">🧙</div>
+          <div>
+            <div class="npc-name">Elder Voss — The Sage</div>
+            <div class="npc-text" id="npc-elder-text">"The signs are unmistakable. The hero has come at last. For the first time in years, I believe we have hope."</div>
+            <div class="npc-status" id="npc-elder-status">Hopeful · Speaking openly</div>
+          </div>
+        </div>
+
+        <!-- NPC: Kai -->
+        <div class="npc-card" id="npc-kai">
+          <div class="npc-avatar">👦</div>
+          <div>
+            <div class="npc-name">Kai — The Child</div>
+            <div class="npc-text" id="npc-kai-text">"I want to be just like Aldric when I grow up! He waves at me every morning when he passes."</div>
+            <div class="npc-status" id="npc-kai-status">Joyful · Waving from the roadside</div>
+          </div>
+        </div>
+
+      </section><!-- /world-panel -->
+
+
+      <!-- ─── CENTER: LOOM PANEL ─── -->
+      <section id="loom-panel">
+
+        <div>
+          <div class="loom-header-row">
+            <h2 class="loom-title">The Loom</h2>
+            <span class="phase-badge" id="phase-badge">I — Architect</span>
+          </div>
+          <p class="loom-subtitle">Arrange the threads. Shape the fate.</p>
+          <p class="choice-budget" id="choice-budget">Choices left this phase: 3</p>
+        </div>
+
+        <div class="lore-block" id="narrative-box">
+          The threads lie open before you. A hero rises — young, fierce, full of hope. The world watches him with love. You watch him with something else: the cool clarity of purpose. He is not your enemy. He is your instrument. Every trial you arrange will make him greater. Every comfort you remove will sharpen him. You tell yourself this is wisdom. Perhaps it is.
+        </div>
+
+        <div id="decisions-area">
+          <!-- Decision cards injected by renderer.js -->
+          <div class="log-entry" style="color:var(--c-bone-ghost);font-style:italic;border:none">Loading decisions...</div>
+        </div>
+
+      </section><!-- /loom-panel -->
+
+
+      <!-- ─── RIGHT: PULSE PANEL ─── -->
+      <section id="pulse-panel">
+
+        <p class="panel-label">World Pulse</p>
+
+        <!-- Hero status -->
+        <div class="hero-status-card">
+          <span class="hero-icon" id="hero-icon">⚔️</span>
+          <div class="hero-name">Aldric the Undaunted</div>
+          <div class="hero-condition" id="hero-condition">
+            Walks with his head high. Greets townsfolk by name. Sleeps soundly.
+          </div>
+        </div>
+
+        <!-- Stat bars -->
+        <div id="stats-block">
+          <div class="stat-item">
+            <div class="stat-row">
+              <span>Hero's Will</span>
+              <span id="stat-will-val">95</span>
+            </div>
+            <div class="stat-track">
+              <div class="stat-fill" id="stat-will-fill" style="width:95%;background:#3a6644"></div>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-row">
+              <span>World's Voice</span>
+              <span id="stat-voice-val">100</span>
+            </div>
+            <div class="stat-track">
+              <div class="stat-fill" id="stat-voice-fill" style="width:100%;background:#3a6644"></div>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-row">
+              <span>Aldric's Trust</span>
+              <span id="stat-trust-val">88</span>
+            </div>
+            <div class="stat-track">
+              <div class="stat-fill" id="stat-trust-fill" style="width:88%;background:#3a6644"></div>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-row">
+              <span>Hope</span>
+              <span id="stat-hope-val">100</span>
+            </div>
+            <div class="stat-track">
+              <div class="stat-fill" id="stat-hope-fill" style="width:100%;background:#3a6644"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="panel-label">Your Choices</p>
+
+        <div id="log-area">
+          <div class="log-entry log-placeholder" style="color:var(--c-bone-ghost);font-style:italic">— The loom awaits your hand —</div>
+        </div>
+
+      </section><!-- /pulse-panel -->
+
+    </main>
+  </div><!-- /game-screen -->
+
+
+  <!-- ═══════════════════════════════════════
+       ENDING SCREEN
+  ════════════════════════════════════════ -->
+  <div id="ending-screen">
+
+    <!-- Throne room scene -->
+    <div class="throne-scene">
+      <div class="throne-arch throne-arch-3"></div>
+      <div class="throne-arch throne-arch-2"></div>
+      <div class="throne-arch throne-arch-1"></div>
+      <div class="hero-end-figure" id="end-hero-figure">⚔️</div>
+      <div class="throne-floor-shadow"></div>
+    </div>
+
+    <h2 class="ending-title" id="ending-title">The Work Is Complete</h2>
+
+    <p class="ending-quote" id="ending-quote">
+      You gave him everything he needed.<br>
+      Every trial. Every loss. Every scar.<br>
+      He won. The world is saved.<br>
+      <span class="silence-line">No one came to the celebration.</span>
+    </p>
+
+    <p class="ending-outcome" id="ending-outcome">Outcome: Efficient Tyranny</p>
+
+    <!-- Mirror section -->
+    <div class="mirror-section">
+      <p class="mirror-heading">The Mirror — Your Choices Without Justification</p>
+      <p class="mirror-preamble">
+        You told yourself each one was necessary.<br>
+        Here is what you did.
+      </p>
+
+      <div id="mirror-list">
+        <!-- Mirror entries injected by renderer.js -->
+      </div>
+
+      <button id="restart-btn" class="restart-btn">Begin Again</button>
+    </div>
+
+  </div><!-- /ending-screen -->
+
+
+  <!-- ═══════════════════════════════════════
+       SCRIPTS — ES modules
+  ════════════════════════════════════════ -->
+  <script type="module" src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,297 @@
+/* ═══════════════════════════════════════════════
+   THE WEAVER — Polish & Effects
+   Phase transitions, ambient particles,
+   micro-interactions, mobile layout.
+   Load last so it overrides where needed.
+═══════════════════════════════════════════════ */
+
+/* ── Phase transition flash ── */
+@keyframes phaseFlash {
+  0%   { opacity: 0; }
+  15%  { opacity: 0.18; }
+  100% { opacity: 0; }
+}
+
+.phase-flash {
+  position: fixed;
+  inset: 0;
+  background: var(--c-gold);
+  pointer-events: none;
+  z-index: 400;
+  animation: phaseFlash 1.8s ease forwards;
+}
+
+/* ── Decision card enter animation ── */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dc {
+  animation: cardEnter 0.45s ease both;
+}
+
+/* ── Decision card hover — gold left-border reveal ── */
+.dc::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--c-gold);
+  opacity: 0;
+  transition: opacity var(--t-fast) ease;
+}
+
+.dc:not(.used):hover::after {
+  opacity: 1;
+}
+
+/* ── NPC card shake on tier 2 (gone) ── */
+@keyframes npcFade {
+  0%   { opacity: 1; filter: none; }
+  30%  { opacity: 0.5; filter: grayscale(0.5); }
+  100% { opacity: 0.13; filter: grayscale(1); }
+}
+
+.npc-card.going-silent {
+  animation: npcFade 2s ease forwards;
+}
+
+/* ── World scene overlay — creeping void ── */
+#world-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0);
+  transition: background var(--t-world) ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ── Pulse panel hero card — border dims with hope ── */
+.hero-status-card {
+  transition: border-color var(--t-world) ease;
+}
+
+/* ── Lore block border transitions with phase ── */
+#narrative-box {
+  transition: border-color var(--t-world) ease,
+              color var(--t-world) ease,
+              background var(--t-world) ease;
+}
+
+/* Phase 2: border turns dimmer */
+#narrative-box.phase-2 {
+  border-left-color: var(--c-border-2);
+  color: var(--c-bone-ghost);
+  background: rgba(255,255,255,0.01);
+}
+
+/* Phase 3: nearly invisible */
+#narrative-box.phase-3 {
+  border-left-color: var(--c-border);
+  color: #1e1c18;
+  background: transparent;
+}
+
+/* ── Topbar — phase label colour shifts ── */
+#topbar-phase {
+  transition: color var(--t-world) ease;
+}
+
+#topbar-phase.phase-2 { color: var(--c-bone-ghost); }
+#topbar-phase.phase-3 { color: #2a2618; }
+
+/* ── Power bar glow at high values ── */
+@keyframes powerPulse {
+  0%, 100% { box-shadow: none; }
+  50%       { box-shadow: 0 0 8px rgba(201,168,76,0.4); }
+}
+
+.bar-fill.power.high {
+  animation: powerPulse 3s ease-in-out infinite;
+}
+
+/* ── Scene hero — subtle float ── */
+@keyframes heroFloat {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(-3px); }
+}
+
+.scene-hero-figure {
+  animation: heroFloat 5s ease-in-out infinite;
+}
+
+/* ── Scene silhouette fade with world state ── */
+.scene-silhouette {
+  transition: opacity var(--t-world) ease;
+}
+
+/* ── Log entries: stagger fade-in ── */
+@keyframes logSlide {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.log-entry {
+  animation: logSlide 0.3s ease both;
+}
+
+/* ── Mirror entries: slow sequential reveal ── */
+.mirror-entry {
+  transition: border-color 0.3s ease;
+}
+
+.mirror-entry:hover {
+  border-color: #1e1c16;
+}
+
+/* ── Throne arches — slow pulse ── */
+@keyframes archFade {
+  0%, 100% { opacity: 0.04; }
+  50%       { opacity: 0.08; }
+}
+
+.throne-arch {
+  animation: archFade 8s ease-in-out infinite;
+}
+
+.throne-arch-2 { animation-delay: -2s; }
+.throne-arch-3 { animation-delay: -4s; }
+
+/* ── Phase badge transition ── */
+.phase-badge {
+  transition: color var(--t-world) ease,
+              border-color var(--t-world) ease,
+              opacity var(--t-world) ease;
+}
+
+.phase-badge.phase-2 {
+  color: var(--c-gold-dim);
+  border-color: #3a3020;
+}
+
+.phase-badge.phase-3 {
+  color: #3a3020;
+  border-color: #221e14;
+}
+
+/* ── Silence veil cursor changes ── */
+body.deep-silence {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='4.5' fill='none' stroke='%233a3020' stroke-width='1'/%3E%3Ccircle cx='11' cy='11' r='1.2' fill='%233a3020'/%3E%3C/svg%3E") 11 11, crosshair;
+}
+
+/* ─────────────────────────────────────────────
+   AMBIENT PARTICLES CANVAS
+   Rendered by particles.js into this canvas
+───────────────────────────────────────────── */
+#ambient-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.35;
+  transition: opacity var(--t-world) ease;
+}
+
+#ambient-canvas.dimmed {
+  opacity: 0.1;
+}
+
+#ambient-canvas.void {
+  opacity: 0.03;
+}
+
+/* ─────────────────────────────────────────────
+   MOBILE LAYOUT
+───────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  #game-content {
+    grid-template-columns: 1fr 1.3fr;
+    grid-template-rows: auto auto;
+  }
+
+  #pulse-panel {
+    grid-column: 1 / -1;
+    border-left: none;
+    border-top: 1px solid var(--c-border);
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--gap-md);
+  }
+
+  .hero-status-card { flex: 1; min-width: 180px; }
+  #stats-block      { flex: 2; min-width: 200px; }
+  #log-area         { flex: 1.5; min-width: 160px; }
+}
+
+@media (max-width: 720px) {
+  #game-content {
+    grid-template-columns: 1fr;
+  }
+
+  #world-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--c-border);
+    max-height: 420px;
+  }
+
+  #pulse-panel {
+    flex-direction: column;
+  }
+
+  #topbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px var(--gap-md);
+    gap: 12px;
+  }
+
+  .topbar-bars {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .title-masthead {
+    font-size: clamp(36px, 14vw, 72px);
+  }
+
+  .loom-panel {
+    padding: var(--gap-md);
+  }
+
+  .ending-title {
+    font-size: clamp(20px, 7vw, 36px);
+  }
+
+  .mirror-section {
+    padding-top: var(--gap-md);
+  }
+}
+
+@media (max-width: 480px) {
+  :root { --panel-pad: 16px; --panel-pad-sm: 14px; }
+
+  .dc { padding: 13px 14px; }
+  .dc-title { font-size: 11px; }
+  .dc-desc  { font-size: 12px; }
+
+  .npc-card { padding: 10px 12px; }
+  .npc-text { font-size: 12px; }
+}
+
+/* ─────────────────────────────────────────────
+   PRINT / REDUCE MOTION
+───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.3s !important;
+  }
+}

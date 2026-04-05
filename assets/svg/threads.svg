@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice">
+  <g stroke="#c9a84c" fill="none" stroke-width="0.4" opacity="1">
+    <!-- Radial threads from center (700, 450) -->
+    <line x1="700" y1="450" x2="0"    y2="0"/>
+    <line x1="700" y1="450" x2="233"  y2="0"/>
+    <line x1="700" y1="450" x2="466"  y2="0"/>
+    <line x1="700" y1="450" x2="700"  y2="0"/>
+    <line x1="700" y1="450" x2="933"  y2="0"/>
+    <line x1="700" y1="450" x2="1166" y2="0"/>
+    <line x1="700" y1="450" x2="1400" y2="0"/>
+
+    <line x1="700" y1="450" x2="1400" y2="225"/>
+    <line x1="700" y1="450" x2="1400" y2="450"/>
+    <line x1="700" y1="450" x2="1400" y2="675"/>
+    <line x1="700" y1="450" x2="1400" y2="900"/>
+
+    <line x1="700" y1="450" x2="1166" y2="900"/>
+    <line x1="700" y1="450" x2="933"  y2="900"/>
+    <line x1="700" y1="450" x2="700"  y2="900"/>
+    <line x1="700" y1="450" x2="466"  y2="900"/>
+    <line x1="700" y1="450" x2="233"  y2="900"/>
+    <line x1="700" y1="450" x2="0"    y2="900"/>
+
+    <line x1="700" y1="450" x2="0"    y2="675"/>
+    <line x1="700" y1="450" x2="0"    y2="450"/>
+    <line x1="700" y1="450" x2="0"    y2="225"/>
+
+    <!-- Hub rings -->
+    <circle cx="700" cy="450" r="10"  stroke-width="1"   opacity="0.8"/>
+    <circle cx="700" cy="450" r="45"  stroke-width="0.3" opacity="0.5"/>
+    <circle cx="700" cy="450" r="120" stroke-width="0.2" opacity="0.3"/>
+    <circle cx="700" cy="450" r="260" stroke-width="0.15" opacity="0.18"/>
+
+    <!-- Node dots at thread ends -->
+    <circle cx="0"    cy="0"   r="4" opacity="0.6"/>
+    <circle cx="233"  cy="0"   r="3" opacity="0.5"/>
+    <circle cx="466"  cy="0"   r="3" opacity="0.5"/>
+    <circle cx="700"  cy="0"   r="4" opacity="0.6"/>
+    <circle cx="933"  cy="0"   r="3" opacity="0.5"/>
+    <circle cx="1166" cy="0"   r="3" opacity="0.5"/>
+    <circle cx="1400" cy="0"   r="4" opacity="0.6"/>
+    <circle cx="1400" cy="225" r="3" opacity="0.5"/>
+    <circle cx="1400" cy="450" r="4" opacity="0.6"/>
+    <circle cx="1400" cy="675" r="3" opacity="0.5"/>
+    <circle cx="1400" cy="900" r="4" opacity="0.6"/>
+    <circle cx="1166" cy="900" r="3" opacity="0.5"/>
+    <circle cx="933"  cy="900" r="3" opacity="0.5"/>
+    <circle cx="700"  cy="900" r="4" opacity="0.6"/>
+    <circle cx="466"  cy="900" r="3" opacity="0.5"/>
+    <circle cx="233"  cy="900" r="3" opacity="0.5"/>
+    <circle cx="0"    cy="900" r="4" opacity="0.6"/>
+    <circle cx="0"    cy="675" r="3" opacity="0.5"/>
+    <circle cx="0"    cy="450" r="4" opacity="0.6"/>
+    <circle cx="0"    cy="225" r="3" opacity="0.5"/>
+  </g>
+</svg>

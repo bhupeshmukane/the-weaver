@@ -1,0 +1,301 @@
+/* ═══════════════════════════════════════════════
+   THE WEAVER — Game Screen
+   3-panel layout: World | Loom | Pulse
+═══════════════════════════════════════════════ */
+
+#game-screen {
+  display: none;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+}
+
+#game-screen.active {
+  display: flex;
+}
+
+/* ── Background thread art (fixed, behind everything) ── */
+#game-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.05;
+}
+
+#game-bg svg {
+  width: 100%;
+  height: 100%;
+  animation: threadPulse 8s ease-in-out infinite;
+}
+
+/* ── Top Bar ── */
+#topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-lg);
+  padding: 0 var(--gap-lg);
+  height: var(--topbar-h);
+  border-bottom: 1px solid var(--c-border);
+  background: rgba(9,8,6,0.96);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  flex-shrink: 0;
+}
+
+.topbar-brand {
+  flex-shrink: 0;
+}
+
+.topbar-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  letter-spacing: 0.28em;
+  color: var(--c-gold);
+  text-transform: uppercase;
+}
+
+.topbar-phase {
+  font-style: italic;
+  font-size: var(--text-2xs);
+  color: var(--c-bone-dim);
+  margin-top: 3px;
+  transition: color var(--t-world) ease;
+}
+
+.topbar-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 200px;
+  max-width: 280px;
+  flex: 1;
+}
+
+/* ── Main content: 3 columns ── */
+#game-content {
+  display: grid;
+  grid-template-columns: 1fr var(--loom-col) 1fr;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+}
+
+/* ── Left: World Panel ── */
+#world-panel {
+  border-right: 1px solid var(--c-border);
+  padding: var(--panel-pad) var(--panel-pad-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  overflow-y: auto;
+  transition: filter var(--t-world) ease;
+}
+
+/* World scene: visual representation of the world */
+#world-scene {
+  position: relative;
+  height: 188px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.scene-sky {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 68%;
+  transition: background var(--t-world) ease;
+}
+
+.scene-ground {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 36%;
+  transition: background var(--t-world) ease;
+}
+
+/* Decorative horizon line */
+.scene-horizon {
+  position: absolute;
+  top: 63%;
+  left: 0; right: 0;
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+}
+
+.scene-hero-figure {
+  position: absolute;
+  bottom: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 26px;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.9));
+  transition: filter var(--t-world) ease, opacity var(--t-world) ease;
+  line-height: 1;
+}
+
+.scene-caption {
+  position: absolute;
+  bottom: 7px;
+  right: 9px;
+  font-style: italic;
+  font-size: 10px;
+  color: rgba(255,255,255,0.25);
+  transition: opacity var(--t-world) ease;
+  letter-spacing: 0.05em;
+}
+
+/* City silhouette drawn with CSS */
+.scene-silhouette {
+  position: absolute;
+  bottom: 34%;
+  left: 0; right: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 0 20px;
+  opacity: 0.25;
+  transition: opacity var(--t-world) ease;
+}
+
+.sil-tower {
+  background: rgba(0,0,0,0.8);
+  border-radius: 1px 1px 0 0;
+}
+
+/* ── Center: Loom Panel ── */
+#loom-panel {
+  padding: var(--panel-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  overflow-y: auto;
+}
+
+.loom-header-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--gap-sm);
+  flex-wrap: wrap;
+}
+
+.loom-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--c-bone);
+  letter-spacing: 0.08em;
+}
+
+.loom-subtitle {
+  font-style: italic;
+  font-size: var(--text-sm);
+  color: var(--c-bone-dim);
+}
+
+.choice-budget {
+  margin-top: 8px;
+  font-size: var(--text-2xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-gold-dim);
+}
+
+#decisions-area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+/* Phase transition message */
+.phase-transition-msg {
+  border-left: 2px solid var(--c-gold-dim);
+  padding: 14px 16px;
+  font-style: italic;
+  font-size: var(--text-xs);
+  color: var(--c-gold-dim);
+  animation: fadeSlideUp 0.6s ease both;
+}
+
+/* ── Right: Pulse Panel ── */
+#pulse-panel {
+  border-left: 1px solid var(--c-border);
+  padding: var(--panel-pad) var(--panel-pad-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  overflow-y: auto;
+}
+
+/* Hero status card */
+.hero-status-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  text-align: center;
+  transition: border-color var(--t-world) ease;
+}
+
+.hero-icon {
+  font-size: 34px;
+  margin-bottom: 8px;
+  line-height: 1;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.8));
+  transition: filter var(--t-world) ease;
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.18em;
+  color: var(--c-gold);
+  margin-bottom: 7px;
+  transition: color var(--t-world) ease;
+}
+
+.hero-condition {
+  font-style: italic;
+  font-size: var(--text-xs);
+  color: var(--c-bone-dim);
+  line-height: 1.55;
+  transition: color var(--t-npc) ease;
+}
+
+/* Stats block */
+#stats-block {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Decision log */
+#log-area {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  #game-content {
+    grid-template-columns: 1fr;
+  }
+
+  #world-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  #pulse-panel {
+    border-left: none;
+    border-top: 1px solid var(--c-border);
+  }
+}

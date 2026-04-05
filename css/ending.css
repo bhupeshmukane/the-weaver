@@ -1,0 +1,207 @@
+/* ═══════════════════════════════════════════════
+   THE WEAVER — Ending Screen
+   The quiet ending + mirror replay
+═══════════════════════════════════════════════ */
+
+#ending-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 900;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  padding: var(--gap-xl) var(--gap-lg);
+}
+
+#ending-screen.active {
+  display: flex;
+}
+
+/* ── Throne Room Art ── */
+.throne-scene {
+  width: 100%;
+  max-width: 580px;
+  height: 190px;
+  background: #030205;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--gap-xl);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #0d0b12;
+}
+
+/* Faint arch shapes for ambience */
+.throne-arch {
+  position: absolute;
+  border: 1px solid rgba(255,255,255,0.03);
+  border-radius: 50% 50% 0 0 / 80% 80% 0 0;
+}
+
+.throne-arch-1 {
+  width: 200px; height: 140px;
+  top: 20px; left: 50%;
+  transform: translateX(-50%);
+}
+
+.throne-arch-2 {
+  width: 320px; height: 180px;
+  top: 10px; left: 50%;
+  transform: translateX(-50%);
+}
+
+.throne-arch-3 {
+  width: 500px; height: 220px;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Hero figure — greyed out, alone */
+.hero-end-figure {
+  font-size: 52px;
+  filter: grayscale(1) brightness(0.2);
+  animation: heroLonelyBreath 8s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes heroLonelyBreath {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50%       { transform: translateY(-4px); opacity: 0.5; }
+}
+
+/* Throne shadow beneath figure */
+.throne-floor-shadow {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 8px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.9) 0%, transparent 70%);
+}
+
+/* ── Ending Text ── */
+.ending-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 5vw, 44px);
+  font-weight: 700;
+  color: var(--c-bone-dim);
+  text-align: center;
+  letter-spacing: 0.15em;
+  margin-bottom: 14px;
+  animation: fadeSlideUp 1s ease 0.3s both;
+}
+
+.ending-quote {
+  font-style: italic;
+  font-size: clamp(13px, 1.8vw, 17px);
+  color: #3d3830;
+  text-align: center;
+  max-width: 520px;
+  line-height: 2;
+  margin-bottom: var(--gap-xl);
+  animation: fadeSlideUp 1s ease 0.8s both;
+}
+
+.ending-quote .silence-line {
+  color: #1e1c18;
+  display: block;
+  margin-top: 8px;
+}
+
+.ending-outcome {
+  font-size: var(--text-2xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4b4337;
+  margin-bottom: var(--gap-lg);
+  text-align: center;
+}
+
+/* ── Mirror Section ── */
+.mirror-section {
+  width: 100%;
+  max-width: 580px;
+  border-top: 1px solid #100e0a;
+  padding-top: var(--gap-lg);
+  animation: fadeIn 1.5s ease 1.5s both;
+}
+
+.mirror-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.22em;
+  color: var(--c-bone-ghost);
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: var(--gap-sm);
+}
+
+.mirror-preamble {
+  font-style: italic;
+  font-size: var(--text-xs);
+  color: #2a2620;
+  text-align: center;
+  line-height: 1.7;
+  margin-bottom: var(--gap-lg);
+}
+
+/* Mirror entries — decisions stripped of justification */
+#mirror-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: var(--gap-xl);
+}
+
+.mirror-entry {
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.015);
+  border: 1px solid #120f0a;
+  border-radius: var(--radius-sm);
+  opacity: 0;
+  animation: mirrorReveal 0.7s ease forwards;
+}
+
+.mirror-entry-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xs);
+  color: #3a3028;
+  margin-bottom: 5px;
+  letter-spacing: 0.08em;
+}
+
+.mirror-entry-truth {
+  font-style: italic;
+  font-size: var(--text-xs);
+  color: #2c2820;
+  line-height: 1.55;
+}
+
+/* ── Restart Button ── */
+.restart-btn {
+  font-family: var(--font-display);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.24em;
+  color: var(--c-bone-ghost);
+  background: transparent;
+  border: 1px solid #1e1c16;
+  border-radius: var(--radius-sm);
+  padding: 12px 36px;
+  cursor: pointer;
+  text-transform: uppercase;
+  display: block;
+  margin: 0 auto var(--gap-xl);
+  transition: color var(--t-fast) ease,
+              border-color var(--t-fast) ease;
+}
+
+.restart-btn:hover {
+  color: var(--c-bone-dim);
+  border-color: var(--c-bone-ghost);
+}

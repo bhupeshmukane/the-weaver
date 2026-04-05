@@ -1,0 +1,79 @@
+/* ═══════════════════════════════════════════════
+   THE WEAVER — Design Tokens
+   All colour, spacing, type, and animation
+   variables live here. Never hardcode values
+   outside this file.
+═══════════════════════════════════════════════ */
+
+:root {
+
+  /* ── Palette ── */
+  --c-bg:          #090806;   /* deepest void */
+  --c-surface:     #100f0d;   /* card backgrounds */
+  --c-surface-2:   #161410;   /* raised surfaces */
+  --c-border:      #252218;   /* default borders */
+  --c-border-2:    #332e20;   /* hover / emphasis borders */
+
+  --c-gold:        #c9a84c;   /* primary accent */
+  --c-gold-dim:    #6b5a28;   /* muted gold */
+  --c-gold-glow:   rgba(201,168,76,0.12);
+
+  --c-bone:        #d6ccb8;   /* primary text */
+  --c-bone-dim:    #837a6a;   /* secondary text */
+  --c-bone-ghost:  #3a3428;   /* nearly invisible text */
+
+  --c-red-dark:    #6b1a1a;   /* danger / corruption */
+  --c-green-dark:  #2a4a30;   /* life / hope */
+
+  /* ── World Phase Colours (shift as power grows) ── */
+  --world-sky-1:   linear-gradient(180deg, #1a3a5c 0%, #2d5f4e 100%);
+  --world-sky-2:   linear-gradient(180deg, #12263e 0%, #1e3d30 100%);
+  --world-sky-3:   linear-gradient(180deg, #090f14 0%, #0d1a12 100%);
+  --world-sky-4:   linear-gradient(180deg, #040406 0%, #040606 100%);
+
+  --world-gnd-1:   linear-gradient(180deg, #3a5c3a 0%, #2a4428 100%);
+  --world-gnd-2:   linear-gradient(180deg, #263c26 0%, #182818 100%);
+  --world-gnd-3:   linear-gradient(180deg, #141414 0%, #0d0d0d 100%);
+  --world-gnd-4:   linear-gradient(180deg, #070707 0%, #050505 100%);
+
+  /* ── Typography ── */
+  --font-display:  'Cinzel', 'Trajan Pro', serif;
+  --font-body:     'Crimson Text', 'Palatino', Georgia, serif;
+
+  --text-xl:       clamp(40px, 8vw, 86px);
+  --text-lg:       clamp(18px, 3vw, 28px);
+  --text-md:       16px;
+  --text-sm:       14px;
+  --text-xs:       12px;
+  --text-2xs:      11px;
+
+  /* ── Spacing ── */
+  --gap-xs:  6px;
+  --gap-sm:  12px;
+  --gap-md:  20px;
+  --gap-lg:  28px;
+  --gap-xl:  40px;
+
+  /* ── Borders ── */
+  --radius-sm:  2px;
+  --radius-md:  4px;
+  --radius-lg:  8px;
+
+  /* ── Transitions ── */
+  --ease-slow:   cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast:      0.2s;
+  --t-med:       0.4s;
+  --t-slow:      1.2s;
+  --t-world:     3s;   /* atmospheric world transitions */
+  --t-npc:       2s;   /* npc fade transitions */
+
+  /* ── Bar sizes ── */
+  --bar-h:   4px;
+  --stat-h:  3px;
+
+  /* ── Layout ── */
+  --topbar-h:        64px;
+  --panel-pad:       28px;
+  --panel-pad-sm:    20px;
+  --loom-col:        1.5fr;  /* center column is wider */
+}
